@@ -1,36 +1,89 @@
-# Wortgarten
+# 🌱 Wortgarten – Grow Your German Vocabulary!
 
-A self-contained German vocabulary learning app. The application is delivered as one HTML file with its vocabulary, illustrations, and corpus documentation embedded in it.
+Welcome to **Wortgarten**, a little garden for growing your German vocabulary! 🌷
 
-## Live website
-`https://iranfromiran.github.io/wortgarten/`
+Learn, explore, review, and build your German vocabulary at your own pace with an interactive and illustrated learning experience.
 
+<p align="center">
 
-## Run locally
+### 🌐 [Open Wortgarten – Start Learning!](https://iranfromiran.github.io/wortgarten/)
 
-You can open `index.html` directly in a modern browser. For a local web-server preview, run:
+</p>
+
+---
+
+## 🌸 What can you do with Wortgarten?
+
+- 📚 **Explore German vocabulary** – Discover words and their meanings.
+- 🖼️ **Learn visually** – Enjoy illustrations that make vocabulary more memorable.
+- 🔍 **Search and discover** – Find the words you are looking for.
+- ✏️ **Personalize your learning** – Save meanings and make your own edits.
+- 🧠 **Build your vocabulary** – Study and review words at your own pace.
+- 🔊 **Listen to pronunciation** – Use your device's available speech voices.
+- 💾 **Keep your progress** – Your learning progress, saved meanings, edits, and preferences are stored in your browser.
+
+## 💾 Important: How to save your learning progress
+
+Wortgarten does not require an account or sign-in. Your progress is saved automatically in your browser.
+
+However, there is something important you should know:
+
+**Your progress is stored locally in your browser, not in an online account.** This means it does not automatically transfer between different browsers, devices, or website addresses.
+
+### How to keep your progress safe
+
+1. 🌱 Open Wortgarten and use it normally. Your changes are saved automatically.
+2. 📥 Periodically use **Download progress backup** to save a backup file to your device.
+3. 🔄 If you switch devices, browsers, or move from a local version to the online version, open Wortgarten in the new location and select **Import a progress backup**.
+4. 🌷 Choose your previously downloaded backup file to restore your progress.
+
+**A little reminder:** Back up your progress regularly, especially before clearing browser data or switching to another browser or device!
+
+Your backup file stays on your device. It is not uploaded to a server.
+
+---
+
+## 🌻 A note for developers
+
+Wortgarten is a self-contained vocabulary learning application delivered as a single HTML file. Its vocabulary datasets, illustrations, and corpus documentation are embedded in the application.
+
+### 🛠️ Running locally
+
+You can simply open `index.html` in a modern browser.
+
+Alternatively, start a local web server:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+Then visit:
 
-## Automatic validation and deployment
+`http://localhost:8000`
 
-The workflow in `.github/workflows/ci-cd.yml` provides the CI/CD pipeline:
+### ⚙️ Technology and architecture
 
-- Pull requests to `main` run validation but do not deploy.
-- Pushes to `main` run validation and then deploy to GitHub Pages.
-- `workflow_dispatch` allows a manual run from the GitHub Actions tab.
-- Deployment runs only after validation succeeds.
+- No application server or database.
+- No user accounts or sign-in.
+- No analytics or runtime vocabulary API.
+- Browser `localStorage` for saving learning progress and preferences.
+- Browser speech synthesis for pronunciation.
+- Embedded vocabulary data, illustrations, and source documentation.
 
-Validation checks the HTML document shell, parses the embedded JSON datasets, and checks the application JavaScript syntax with Node.js.
+### 🚀 Automatic validation and deployment (CI/CD)
 
+The GitHub Actions workflow in `.github/workflows/ci-cd.yml` handles validation and deployment:
 
-## Releasing versions
+- Pull requests to `main` run validation without deploying.
+- Pushes to `main` trigger validation followed by deployment to GitHub Pages.
+- Manual workflow execution is available through the GitHub Actions tab.
+- Deployment only takes place after successful validation.
 
-To publish a version after its changes have been merged into `main`:
+Validation checks the HTML document structure, embedded JSON datasets, and application JavaScript syntax using Node.js.
+
+### 🏷️ Releasing versions
+
+To publish a new version after merging changes into `main`:
 
 ```bash
 git checkout main
@@ -39,30 +92,42 @@ git tag -a v1.0.0 -m "Wortgarten v1.0.0"
 git push origin v1.0.0
 ```
 
-The `release.yml` workflow validates the tagged version and creates a GitHub Release with automatically generated release notes. The normal `main` workflow deploys the website; tagging a commit does not replace that deployment.
+The `.github/workflows/release.yml` workflow validates the tagged version and creates a GitHub Release with automatically generated release notes.
 
-## Important app behaviour
+The regular `main` workflow handles website deployment; creating a tag does not replace that deployment.
 
-- The app has no application server, database, sign-in, analytics, or runtime vocabulary API.
-- Study progress, saved meanings, edits, and preferences are stored in the browser's `localStorage`.
-- Local storage is specific to the browser and website origin. It does **not** synchronize between devices or browsers.
-- Before moving from a local HTML preview or another host to GitHub Pages, use the app's **Download progress backup** option. After opening the deployed site, use **Import a progress backup**. The app does not upload the backup anywhere.
-- Browser speech synthesis uses the voices available on the visitor's device; some device voices may require an internet connection.
+---
 
-## Data and third-party notices
+## 🤖 A note about AI
 
-The in-app **About / Sources** section and embedded documentation are part of the application and must be retained when redistributing it.
+AI tools were used to assist with generating and developing parts of the application's code, functionality, and workflow.
 
-The app describes several different content sources and terms, including:
+The project is an ongoing learning and development effort. Suggestions, corrections, and ideas for improvement are always welcome!
 
-- IDS Mannheim DeReWo frequency-derived data: **CC BY-NC 3.0**. The app embeds the original documentation and licence header. Keep those documents and attribution with redistributed frequency-derived data. Commercial use is not permitted under that licence without separate permission.
-- German Wiktionary / Kaikki.org-derived dictionary material: **CC BY-SA 4.0 / GFDL where applicable**, as described in the in-app source notes.
-- Twemoji artwork: **CC BY 4.0**, as described in the in-app source notes.
-- Some entries, translations, and examples are original or machine-assisted, as documented in the app.
+If you notice a bug, have an idea for a new feature, or simply want to share your thoughts, feel free to leave a comment or open a GitHub Issue. 💌
 
-These notices do not mean every part of the application has one common licence. Review the upstream source repository's licence and the in-app attribution before redistributing or reusing individual datasets/assets, especially for commercial purposes. Do not remove the embedded source documents, licence header, or in-app source credits.
+---
 
-## Project structure
+## 📖 Data sources and acknowledgements
+
+Wortgarten brings together vocabulary, dictionary material, illustrations, and other learning resources from different sources.
+
+Please refer to the in-app **About / Sources** section and `THIRD_PARTY_NOTICES.md` for detailed attributions and licensing information.
+
+Some important notices:
+
+- **IDS Mannheim DeReWo:** Frequency-derived data under CC BY-NC 3.0. Commercial use requires separate permission.
+- **German Wiktionary / Kaikki.org:** Dictionary material under CC BY-SA 4.0 / GFDL where applicable.
+- **Twemoji:** Artwork under CC BY 4.0.
+- Some vocabulary entries, translations, and examples are original or machine-assisted.
+
+The individual components may have different licences. Please check the relevant source documentation before redistributing or reusing any content, particularly for commercial purposes.
+
+**Please retain the embedded source documents, licence headers, and in-app attribution when redistributing the application.**
+
+---
+
+## 📁 Project structure
 
 ```text
 wortgarten/
@@ -78,3 +143,11 @@ wortgarten/
         ├── ci-cd.yml
         └── release.yml
 ```
+
+---
+
+<p align="center">
+
+🌷 **Happy learning, and let your German vocabulary bloom!** 🌷
+
+</p>
