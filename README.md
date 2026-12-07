@@ -3,12 +3,8 @@
 A self-contained German vocabulary learning app. The application is delivered as one HTML file with its vocabulary, illustrations, and corpus documentation embedded in it.
 
 ## Live website
+`https://iranfromiran.github.io/wortgarten/`
 
-After enabling GitHub Pages and the first successful deployment, the site will be available at:
-
-`https://YOUR-GITHUB-USERNAME.github.io/wortgarten/`
-
-Replace `YOUR-GITHUB-USERNAME` with your GitHub username.
 
 ## Run locally
 
@@ -31,25 +27,8 @@ The workflow in `.github/workflows/ci-cd.yml` provides the CI/CD pipeline:
 
 Validation checks the HTML document shell, parses the embedded JSON datasets, and checks the application JavaScript syntax with Node.js.
 
-### One-time GitHub Pages setup
-
-1. Create a **public** repository named `wortgarten` (GitHub Free supports Pages for public repositories).
-2. Upload the contents of this project to the repository root, preserving the `.github` and `scripts` folders.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment → Source**, select **GitHub Actions**.
-5. Push to `main` or run the workflow manually from **Actions**.
-6. When the deployment job succeeds, open the URL shown in the `github-pages` environment or Pages settings.
-
-Do not choose "Deploy from a branch"; this project uses the GitHub Actions publishing source.
 
 ## Releasing versions
-
-Use Semantic Versioning:
-
-- `v1.0.0` — first public release
-- `v1.1.0` — backward-compatible feature addition
-- `v1.1.1` — backward-compatible bug fix
-- `v2.0.0` — breaking change
 
 To publish a version after its changes have been merged into `main`:
 
